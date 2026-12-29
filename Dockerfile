@@ -11,5 +11,5 @@ RUN deno install --entrypoint vendor/honovel/framework/src/hono/run-server.ts
 ENV APP_ENV=production
 ENV APP_DEBUG=false
 
-
-CMD ["deno", "run", "-A", "vendor/honovel/framework/src/hono/run-server.ts"]
+# make .env file available
+CMD ["sh", "-c", "ln -sf /etc/secrets/.env /app/.env && exec deno run -A --env-file=/app/.env vendor/honovel/framework/src/hono/run-server.ts"]
