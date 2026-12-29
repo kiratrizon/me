@@ -21,6 +21,11 @@ if (Deno.env.get("FLY_MACHINE_ID")) {
   Deno.env.set("DENO_DEPLOYMENT_ID", Deno.env.get("FLY_MACHINE_ID") || "");
 }
 
+// detect if it is render
+if (Deno.env.get("RENDER") == "true") {
+  Deno.env.set("APP_URL", Deno.env.get("RENDER_EXTERNAL_URL") || "");
+}
+
 Object.defineProperty(globalThis, "globalFn", {
   value: function (key: string, value: (args: any[]) => void) {
     if (typeof key !== "string") {
