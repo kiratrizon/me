@@ -19,7 +19,7 @@ class MeController extends Controller {
         description:
           "A Laravel-like typescript-only web framework powered by Deno and Hono.",
         github_url: "https://github.com/kiratrizon/honovel",
-        live_demo_url: "https://honovel.kiratrizon.deno.net",
+        live_demo_url: "https://honovel.onrender.com",
         image: "/system-assets/logo/deno-honovel.png",
         image_fit: "contain",
       },
