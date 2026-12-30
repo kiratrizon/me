@@ -4,7 +4,7 @@ import { dbCloser } from "Database";
 const app = Honovel.app;
 
 // @ts-ignore //
-const HOSTNAME = String(env("HOSTNAME", ""));
+const HOSTNAME = String(env("APP_HOST", env("HOSTNAME", "")));
 
 let serveObj:
   (Deno.ServeTcpOptions & Deno.TlsCertifiedKeyPem) | Deno.ServeTcpOptions = {};
@@ -13,8 +13,15 @@ if (!empty(HOSTNAME)) {
   serveObj.hostname = HOSTNAME;
 }
 
-const key = getFileContents(storagePath("ssl/key.pem"));
-const cert = getFileContents(storagePath("ssl/cert.pem"));
+const isHostedPlatform =
+  Deno.env.get("RENDER") === "true" ||
+  Boolean(Deno.env.get("FLY_MACHINE_ID"));
+const key = isHostedPlatform
+  ? ""
+  : getFileContents(storagePath("ssl/key.pem"));
+const cert = isHostedPlatform
+  ? ""
+  : getFileContents(storagePath("ssl/cert.pem"));
 
 if (!empty(key) && !empty(cert)) {
   serveObj = {
